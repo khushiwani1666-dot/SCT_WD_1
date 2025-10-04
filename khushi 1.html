@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrendyWear - Fashion Clothing Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111;
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #f39c12;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url("https://static.vecteezy.com/system/resources/thumbnails/048/882/528/small_2x/light-wooden-table-in-a-clothing-store-with-a-blurred-background-copy-space-photo.jpg") no-repeat center center/cover;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      margin: 0;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin: 10px 0 20px;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+    }
+
+    .shop-btn {
+      padding: 12px 30px;
+      background: #f39c12;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .shop-btn:hover {
+      background: #d35400;
+    }
+
+    /* Sections */
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #f9f9f9;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin: 15px 0;
+    }
+
+    /* About & Contact */
+    .about, .contact {
+      background: #f4f4f4;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer {
+      background: #111;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    @media(max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        display: none;
+        background: #111;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+      }
+      nav ul.show {
+        display: block;
+      }
+      nav .menu-toggle {
+        display: block;
+        color: white;
+        cursor: pointer;
+        font-size: 22px;
+      }
+    }
+
+    @media(min-width: 769px) {
+      nav .menu-toggle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">TrendyWear</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <ul id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#men">Men</a></li>
+      <li><a href="#women">Women</a></li>
+      <li><a href="#kids">Kids</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <h1>Welcome to TrendyWear</h1>
+    <p>Discover the latest fashion trends for Men, Women & Kids</p>
+    <a href="#men" class="shop-btn">Shop Now</a>
+  </section>
+
+  <!-- Men Section -->
+  <section class="section" id="men">
+    <h2>Men's Collection</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/4b/ea/c1/4beac1a2ceb6ff197cd14c57547d5356.jpg" alt="Men Fashion">
+        <h3>Casual Wear</h3>
+      </div>
+      <div class="card">
+        <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg" alt="Men Suit">
+        <h3>Formal Wear</h3>
+      </div>
+      <div class="card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.K1ISx-9IRbQlDioApXONTQHaNK?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Men Style">
+        <h3>Trendy Styles</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Women Section -->
+  <section class="section" id="women">
+    <h2>Women's Collection</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.pexels.com/photos/1488463/pexels-photo-1488463.jpeg" alt="Women Dress">
+        <h3>Elegant Dresses</h3>
+      </div>
+      <div class="card">
+        <img src="https://images.pexels.com/photos/794062/pexels-photo-794062.jpeg" alt="Women Fashion">
+        <h3>Casual Wear</h3>
+      </div>
+      <div class="card">
+        <img src="https://tse1.explicit.bing.net/th/id/OIP.vIFajd9ZE565FkGWzC4ABAHaJy?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Women Style">
+        <h3>Modern Styles</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kids Section -->
+  <section class="section" id="kids">
+    <h2>Kids' Collection</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.pexels.com/photos/1648374/pexels-photo-1648374.jpeg" alt="Kid Fashion">
+        <h3>Casual Wear</h3>
+      </div>
+      <div class="card">
+        <img src="https://www.rankandstyle.com/_next/image?url=https%3A%2F%2Fstorage.googleapis.com%2Frns-dev%2Fmedia%2F4b397bf3-51df6684-hero-(54).png&w=828&q=75" alt="Kid Style">
+        <h3>Trendy Outfits</h3>
+      </div>
+      <div class="card">
+        <img src="https://s-media-cache-ak0.pinimg.com/736x/c4/18/72/c41872f46693bbcc4359f1cd2c8bf858.jpg" alt="Kid Clothing">
+        <h3>Party Wear</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>TrendyWear is a leading fashion brand bringing you the best of Men, Women and Kids clothing. Our goal is to deliver top-quality outfits that define your personality and style.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@trendywear.com</p>
+    <p>Phone: +91 98765 43210</p>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>&copy; 2025 TrendyWear. All rights reserved.</p>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("show");
+    }
+  </script>
+
+</body>
+</html>
